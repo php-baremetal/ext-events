@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Fixed: builds with PHP 8.6, which removed `XtOffsetOf()`: the sources use C's `offsetof()` instead ("implicit declaration of function 'XtOffsetOf'" on PHP 8.6).
+
 ## 1.2.0
 
 - Added: `bm_events_on_idle()` and `bm_events_off_idle()` in the C API: C work that runs each time the PHP task returns to the event loop (at the start of every `bm_events_receive()` and at the end of `bm_events_service()`), for an extension that hands work over to its own task once a listener is done (Slate delivers the scene changes there).

@@ -391,7 +391,7 @@ void bm_source_minit(void)
     bm_source_ce->create_object = bm_source_create;
 
     memcpy(&bm_source_handlers, &std_object_handlers, sizeof(zend_object_handlers));
-    bm_source_handlers.offset = XtOffsetOf(bm_source_obj_t, std);
+    bm_source_handlers.offset = offsetof(bm_source_obj_t, std);
     bm_source_handlers.free_obj = bm_source_free;
     bm_source_handlers.clone_obj = NULL;
     bm_source_handlers.get_constructor = bm_source_get_constructor;

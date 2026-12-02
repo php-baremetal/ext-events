@@ -120,7 +120,7 @@ typedef struct {
 
 static inline bm_source_obj_t *bm_source_from(zend_object *o)
 {
-    return (bm_source_obj_t *) ((char *) o - XtOffsetOf(bm_source_obj_t, std));
+    return (bm_source_obj_t *) ((char *) o - offsetof(bm_source_obj_t, std));
 }
 
 /* MINIT: registers Source and Timer. MSHUTDOWN: frees the records given to bm_source_keep(). */
